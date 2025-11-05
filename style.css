@@ -1,0 +1,97 @@
+:root {
+  --knob-size: 15px;
+  --knob-radius: 50%;
+  --knob-color: white;
+  --knob-border-color: #3498db;
+  --knob-boader-width: 2px;
+
+  --slider-background: linear-gradient(
+    to right,
+    hsl(0deg 100% 50%),
+    hsl(60deg 100% 50%),
+    hsl(120deg 100% 50%),
+    hsl(180deg 100% 50%),
+    hsl(240deg 100% 50%),
+    hsl(300deg 100% 50%),
+    hsl(360deg 100% 50%)
+  );
+
+  --slider-knob-background--hue: 0;
+  --slider-knob-background: hsl(var(--slider-knob-background--hue), 100%, 50%);
+}
+
+canvas {
+  border: 1px solid black;
+}
+
+#colorPicker-wrap {
+  position: relative;
+}
+
+.knob {
+  width: var(--knob-size);
+  height: var(--knob-size);
+  border: var(--knob-boader-width) solid var(--knob-border-color);
+  border-radius: var(--knob-radius);
+  background-color: var(--knob-color);
+}
+
+#picker-knob {
+  position: absolute;
+  z-index: 10;
+  top: 0px;
+  left: 0px;
+  border-radius: var(--knob-radius);
+  background-color: var(--knob-color);
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transform: translate(
+    calc(var(--knob-size) / 2 * -1),
+    calc(var(--knob-size) / 2 * -1)
+  );
+}
+
+#hue-slider {
+  margin-top: 10px;
+  background-image: var(--slider-background);
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 5px;
+  outline: none;
+}
+
+#hue-slider::-webkit-slider-track {
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--slider-background);
+  height: 10px;
+  border-radius: 5px;
+}
+
+#hue-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--slider-knob-background);
+  border: 2px solid #061b29;
+  cursor: pointer;
+}
+
+#hue-slider::-moz-range-track {
+  background: var(--slider-background);
+  height: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+#hue-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--slider-knob-background);
+  border: 2px solid #061b29;
+  cursor: pointer;
+}

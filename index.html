@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SimpleColorPickerll</title>
+    <link href="./style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <h1>Simple ColorPicker</h1>
+    <div id="colorPicker-wrap">
+      <canvas width="300" height="300" id="colorpicker">
+        <p>Canvas</p>
+      </canvas>
+      <div id="picker-knob" class="knob"></div>
+    </div>
+    <input
+      id="hue-slider"
+      type="range"
+      min="0"
+      max="360"
+      step="1"
+      value="0"
+      placeholder="hue"
+    />
+    <br />
+    <input id="hex-text-input" type="text" placeholder="input hex" />
+    <input id="hex-text-copy-btn" type="button" value="copy hex" />
+    <script src="./controller.js"></script>
+  </body>
+  <footer></footer>
+</html>
